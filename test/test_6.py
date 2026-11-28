@@ -431,9 +431,38 @@ class test_juego_con_turno_posiblemente_avanzado(unittest.TestCase):
         self.assertFalse(juego_con_turno_posiblemente_avanzado(j0,j1,m))
 
 # TEST #36 - Auxiliar
-# class test_juego_post_movimiento(unittest.TestCase):
-#     def test_juego_post_movimiento_ok(self):
-#         self.assertEqual(juego_post_movimiento())
+class test_juego_post_movimiento(unittest.TestCase):
+    def test_cambia_tablero_y_turno_ok(self):
+    # tablero correcto turno correcto
+        j0 = Juego(tablero_8x8_ya_empezado(), DORADO, 3)
+        j1 = Juego(tablero_8x8_ya_empezado_mueve_camello_plateado_a4(), PLATEADO, 0)
+        m = Movimiento(MOVER_A_SECAS, Posicion(4,0), [SUR])
+
+        self.assertTrue(juego_post_movimiento(j0, j1, m))
+
+    def test_cambia_tablero_pero_no_turno(self):
+    # tablero correcto turno incorrecto
+        j0 = Juego(tablero_8x8_ya_empezado(), DORADO, 3)
+        j1 = Juego(tablero_8x8_ya_empezado_mueve_camello_plateado_a4(), DORADO, 0)
+        m = Movimiento(MOVER_A_SECAS, Posicion(4,0), [SUR])
+
+        self.assertFalse(juego_post_movimiento(j0, j1, m))
+
+    def test_no_cambia_tablero_pero_si_turno(self):
+    # tablero incorrecto turno correcto
+        j0 = Juego(tablero_8x8_ya_empezado(), DORADO, 3)
+        j1 = Juego(tablero_8x8_ya_empezado(), PLATEADO, 0)
+        m = Movimiento(MOVER_A_SECAS, Posicion(4,0), [SUR])
+
+        self.assertFalse(juego_post_movimiento(j0, j1, m))
+
+    def test_no_cambia_tablero_ni_turno(self):
+    # tablero incorrecto turno incorrecto
+        j0 = Juego(tablero_8x8_ya_empezado(), DORADO, 3)
+        j1 = Juego(tablero_8x8_ya_empezado(), DORADO, 0)
+        m = Movimiento(MOVER_A_SECAS, Posicion(4,0), [SUR])
+
+        self.assertFalse(juego_post_movimiento(j0, j1, m))
 
 
 if __name__ == "__main__":
