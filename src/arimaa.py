@@ -1480,27 +1480,3 @@ def todos_los_movimientos_posibles(j: Juego) -> list[Movimiento]:
                                 movimientos.append(candidato)
 
     return movimientos
-
-# FEAT #53 - Extras
-def movimientos_posibles_desde (j: Juego, pos: Posicion) -> list[Movimiento]:
-    """
-    Devuelve una lista con todos los movimientos posibles que puede realizar el jugador del turno actual desde la posición indicada en el estado actual del juego.
-
-    PRE: juego_bien_formado(j)
-
-    Returns:
-        list[Movimiento]: Lista de movimientos posibles desde la posición indicada.
-    """
-
-    direcciones: list[Direccion] = [NORTE, SUR, ESTE, OESTE]
-    acciones: list[Accion] = [MOVER_A_SECAS, ARRASTRAR, EMPUJAR]
-
-    movimientos_posibles: list[Movimiento] = []
-
-    for d in direcciones:
-        for accion in acciones:
-            posible_movimiento: Movimiento = Movimiento(accion, pos, [d, d])
-            if posicion_en_tablero(posicion_vecina_hacia(pos, d)) and puede_realizar_movimiento(j, posible_movimiento):
-                    movimientos_posibles.append(posible_movimiento)
-
-    return movimientos_posibles
