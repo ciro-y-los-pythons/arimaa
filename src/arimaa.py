@@ -253,7 +253,7 @@ def hay_pieza(t: Tablero, pos: Posicion) -> bool:
     Verfica si hay una {Pieza} en cierta {Posicion} del {Tablero}
 
     PRE:
-        True
+        tablero_bien_formado(t) ∧ posicion_en_tablero(pos)
 
     Args:
         t    (Tablero): Tablero en el que se busca la Pieza
