@@ -781,7 +781,7 @@ def realizar_movimiento(j: Juego, m: Movimiento) -> Juego:
             j.tablero, m.origen, m.pasos[0], m.pasos[1]
         )
 
-    pasos_nuevos = j.pasos_consumidos + len(m.pasos)
+    pasos_nuevos: int = j.pasos_consumidos + len(m.pasos)
 
     if pasos_nuevos == MAX_PASOS:
         return Juego(tablero_nuevo, oponente(j.turno), 0)
@@ -811,7 +811,7 @@ def generar_tablero_mover_a_secas(t: Tablero, pos: Posicion, d: Direccion) -> Ta
     casilla: Casilla = t[pos.fila][pos.columna]
     pieza: Pieza = Pieza(casilla.figura,casilla.color)
 
-    tablero_nuevo = genera_tablero_poniendo_pieza_en_posicion(t, pieza, destino)
+    tablero_nuevo: Tablero = genera_tablero_poniendo_pieza_en_posicion(t, pieza, destino)
     tablero_nuevo = genera_tablero_quitando_pieza_en_posicion(tablero_nuevo, pos)
 
     return activar_trampas(tablero_nuevo)
@@ -1206,15 +1206,17 @@ def juego_con_turno_posiblemente_avanzado(j0: Juego, j1: Juego, m: Movimiento) -
         ∧ (¬hayQueCambiarDeTurno (j0, m) → (j1.turno = j0.turno ∧ j1.pasosConsumidos = j0.pasosConsumidos + |m.pasos|))
 
     """
+    es_avanzado: bool
+
     if hay_que_cambiar_de_turno(j0,m):
-        es_avanzado: bool = j1.turno == oponente(j0.turno) and j1.pasos_consumidos == 0
+        es_avanzado = j1.turno == oponente(j0.turno) and j1.pasos_consumidos == 0
     else:
         es_avanzado = j1.turno == j0.turno and j1.pasos_consumidos == (j0.pasos_consumidos + len(m.pasos))
 
     return es_avanzado
 
 # FEAT #36 - Auxiliar
-def juego_post_movimiento(j0, j1: Juego, m: Movimiento) -> bool:
+def juego_post_movimiento(j0: Juego, j1: Juego, m: Movimiento) -> bool:
     """
     Verifica si el Juego j1 tiene el Tablero correcto, resultado de realizar el Movimiento m en el Tablero del Juego j0 y si j1 tiene el cambio de turno correcto con respecto a j0.
 
