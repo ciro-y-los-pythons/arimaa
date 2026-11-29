@@ -240,9 +240,11 @@ def hay_casilla_vacia_hacia(t: Tablero, pos: Posicion, d: Direccion) -> bool:
         d   (Dirección): direccion a la que se quiere hacer el movimiento
 
     Returns:
-        Bool: retorna True si"""
+        Bool: retorna True si la casilla vecina esta dentro del tablero y si esta vacia
+    """
     posicion_vecina: Posicion = posicion_vecina_hacia(pos, d)
-    verificar: bool = hay_casilla_vacia(t, posicion_vecina)
+    # Verifico que vecina no haya salido del tablero y que este vacia, si esta fuera del tablero por cortocircuito da False antes de evaluar hay_casilla_vacia
+    verificar: bool = posicion_en_tablero(posicion_vecina) and hay_casilla_vacia(t, posicion_vecina)
     return verificar
 
 # FEAT #10 - Auxiliar
