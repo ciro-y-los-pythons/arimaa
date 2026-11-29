@@ -296,10 +296,7 @@ def hay_pieza_amiga_vecina(t: Tablero, pos: Posicion) -> bool:
     Verifica si hay una pieza amiga vecina
 
     PRE:
-        Casilla_en_posicion(t, pos)
-        ∧ posicion_vecina_hacia(pos, direccion)
-        ∧ posicion_en_tablero(vecina)
-        ∧ hay_pieza_de_color(t, vecina, color)
+        tablero_bien_formado (t) ∧ posición_en_tablero (pos) ∧ hay_pieza (t, pos)
 
     Args:
         t    (Tablero): Tablero en el que se verifica si hay pieza amiga vecina
