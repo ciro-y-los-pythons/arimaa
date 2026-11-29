@@ -376,7 +376,7 @@ def hay_pieza_enemiga_mas_fuerte_hacia(t: Tablero, pos: Posicion, d: Direccion) 
     posicion_vecina: Posicion = posicion_vecina_hacia(pos, d)
     if not posicion_en_tablero(posicion_vecina):
         return False
-    if hay_casilla_vacia_hacia(t, pos, d):
+    if hay_casilla_vacia(t, posicion_vecina):
         return False
     p_vecina: Casilla = casilla_en_posicion(t, posicion_vecina)
 
