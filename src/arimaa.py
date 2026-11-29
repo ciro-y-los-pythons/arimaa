@@ -470,23 +470,22 @@ def direccion_de_movimiento_habilitada(t: Tablero, pos: Posicion, d: Direccion) 
         ∧ ((f = Conejo ∧ col = Dorado ) → d != Sur )
         ∧ ((f = Conejo ∧ col = Plateado ) → d != Norte )
     """
-    pieza: Casilla = t[pos.fila][pos.columna]
+    casilla: Casilla = t[pos.fila][pos.columna]
 
-    es_direccion_habilitada: bool = False
-
-    if pieza == VACIA:
+    # Estas 4 lineas siguientes verifican: Si la casilla no es vacia y se puede obtener f y col, necesariamente hay_figura_de_color(t, pos, f, col)
+    if casilla == VACIA:
         return False
+    f: Figura = casilla.figura
+    col: Color = casilla.color
 
-    f: Figura = pieza.figura
-    col: Color = pieza.color
+    es_direccion_habilitada: bool
 
-    if hay_figura_de_color(t,pos,f,col):
+    if f == CONEJO and col == DORADO:
+        es_direccion_habilitada = d != SUR
+    elif f == CONEJO and col == PLATEADO:
+        es_direccion_habilitada = d != NORTE
+    else:
         es_direccion_habilitada = True
-
-        if f == CONEJO and col == DORADO:
-            es_direccion_habilitada = d != SUR
-        elif f == CONEJO and col == PLATEADO:
-            es_direccion_habilitada = d != NORTE
 
     return es_direccion_habilitada
 
