@@ -148,7 +148,7 @@ def casilla_en_posicion(t: Tablero, p: Posicion) -> Casilla:
     Requires:
         tableroBienFormado (t) ∧ posiciónEnTablero (pos)
     """
-    casilla = t[p.fila][p.columna]
+    casilla: Casilla = t[p.fila][p.columna]
     return casilla
 
 # FEAT #06 - Auxiliar
