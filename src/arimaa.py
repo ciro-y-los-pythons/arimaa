@@ -216,17 +216,15 @@ def hay_pieza_de_color(t: Tablero, pos: Posicion, col: Color) -> bool:
         bool: Si hay una Pieza de cierto {col} en la {pos} del {t}
     """
     figuras: list[Figura] = [ELEFANTE, CAMELLO, CABALLO, PERRO, GATO, CONEJO]
-    res: bool = False
 
     for f in figuras:
         if hay_figura_de_color(t, pos, f, col):
-            res = True
+            return True
 
-    return res
+    return False
 
 
 #### Ejercicio 3
-
 
 # FEAT #09 - Problema
 def hay_casilla_vacia_hacia(t: Tablero, pos: Posicion, d: Direccion) -> bool:
