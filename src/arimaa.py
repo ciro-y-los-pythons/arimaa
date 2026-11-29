@@ -324,11 +324,7 @@ def hay_pieza_enemiga_mas_debil_hacia(t: Tablero, pos: Posicion, d: Direccion) -
     Verifica si hay una pieza enemiga mas debil hacia cierta direccion
 
     PRE:
-        Casilla_en_posicion(t, pos)
-        ∧ posicion_vecina_hacia(pos, d)
-        ∧ posicion_en_tablero(vecina)
-        ∧ hay_casilla_vacia(t, pos)
-        ∧ hay_pieza_enemiga_mas_fuerte_hacia(t, pos, d)
+        tablero_bien_formado (t) ∧ posición_en_tablero (pos) ∧ hay_pieza (t, pos)
 
     Args:
         t    (Tablero): Tablero en el que se verifica si ∃ la p_enemiga
