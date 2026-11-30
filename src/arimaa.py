@@ -1472,3 +1472,14 @@ def todos_los_movimientos_posibles(j: Juego) -> list[Movimiento]:
                                 movimientos.append(candidato)
 
     return movimientos
+
+
+def copiar_juego (j1: Juego, j2: Juego) ->dict[Posicion, Casilla]:
+    posicion_diferente:dict ={}
+    for fila in range(ALTO):
+        for columna in range(ANCHO):
+            if j1.tablero[fila][columna]!=j2.tablero[fila][columna]:
+                posicion_diferente[(fila, columna)]=j2.tablero[fila][columna]
+                j2.tablero[fila][columna]=j1.tablero[fila][columna]
+    return posicion_diferente
+
