@@ -1461,11 +1461,9 @@ def todos_los_movimientos_posibles(j: Juego) -> list[Movimiento]:
                         movimientos.append(candidato)
 
                     for d2 in direcciones:
-                        vecina_d2: Posicion = posicion_vecina_hacia(origen, d2)
-                        if posicion_en_tablero(vecina_d2):
-                            candidato = Movimiento(ARRASTRAR, origen, [d1, d2])
-                            if puede_realizar_movimiento(j, candidato):
-                                movimientos.append(candidato)
+                        candidato = Movimiento(ARRASTRAR, origen, [d1, d2])
+                        if puede_realizar_movimiento(j, candidato):
+                            movimientos.append(candidato)
 
                         destino_empuje: Posicion = posicion_vecina_hacia(vecina_d1, d2)
                         if posicion_en_tablero(destino_empuje):

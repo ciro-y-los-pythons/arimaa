@@ -1788,5 +1788,28 @@ class test_todos_los_movimientos_posibles(unittest.TestCase):
             self.assertTrue(movimiento_bien_formado(m))
             self.assertTrue(puede_realizar_movimiento(j, m))
 
+    def test_arrastrar_en_el_borde(self):
+        t = leer_tablero([
+            "--------",  # 7
+            "--------",  # 6
+            "--------",  # 5
+            "--------",  # 4
+            "Mr------",  # 3
+            "--------",  # 2
+            "--------",  # 1
+            "--------",  # 0
+        ])
+        j = Juego(t, DORADO, 0)
+        arrastres = []
+        for m in todos_los_movimientos_posibles(j):
+            if m.accion == ARRASTRAR:
+                arrastres.append(m)
+        origen = Posicion(3, 0)
+        esperado = [
+            Movimiento(ARRASTRAR, origen, [NORTE, OESTE]),
+            Movimiento(ARRASTRAR, origen, [SUR, OESTE]),
+        ]
+        self.assertCountEqual(arrastres, esperado)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
