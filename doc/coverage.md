@@ -2,16 +2,18 @@
 
 ## Última Actualización
 
-- Realizada: 26/11, 23:00
-- Ultimo commit: `REFACTOR #17 - direccion_de_movimiento_habilitada`
+- Realizada: 30/11, 13:18
+- Ultimo commit: `FIX #53B - todos_los_movimientos_posibles`
 - Resultado:
 
 ```Shell
 === Análisis de Coverage ===
 
-➡️  Porcentaje global de líneas cubiertas (1661/1692): 98.17%
-➡️  Porcentaje global de ramas cubiertas (199/210): 94.76%
+➡️  Porcentaje global de líneas cubiertas (1668/1699): 98.18%
+➡️  Porcentaje global de ramas cubiertas (201/212): 94.81%
 ```
+![Coverage report completo](coverage_report.png)
+![Coverage en src/arimaa.py](coverage_arimaa.png)
 
 ## ¿Como se genera el Coverage?
 
