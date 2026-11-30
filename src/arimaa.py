@@ -1473,6 +1473,7 @@ def todos_los_movimientos_posibles(j: Juego) -> list[Movimiento]:
 
     return movimientos
 
+#### Recu Extras
 
 def copiar_juego (j1: Juego, j2: Juego) ->dict[Posicion, Casilla]:
     posicion_diferente:dict ={}
@@ -1483,3 +1484,83 @@ def copiar_juego (j1: Juego, j2: Juego) ->dict[Posicion, Casilla]:
                 j2.tablero[fila][columna]=j1.tablero[fila][columna]
     return posicion_diferente
 
+
+# FEAT #55 - Recu Extras - Problema
+def todas_las_posibles_capturas(j: Juego) -> list[Movimiento]:
+    """
+    Genera una lista de todos los Movimientos que permitirian al turno capturar pieza del oponente
+
+    PRE:
+        juego_bien_formado(j)
+    
+    Args:
+        j (Juego): Estado del juego
+    
+    Returns:
+        list[Movimiento]: Una lista con todos los posibles Movimientos tal que para todo m:Movimiento. (m ∈ res ←→ esCaptura (m))
+    """
+    todos_los_movimientos_posibles: list[Movimiento] = todos_los_movimientos_posibles(j)
+
+    movimientos_que_capturan: list[Movimiento] = []
+    for movimiento in todos_los_movimientos_posibles:
+        if es_captura(j, movimiento):
+            movimientos_que_capturan.append(movimiento)
+    
+    return movimientos_que_capturan
+
+# FEAT #55 - Recu Extras - Auxiliar
+def es_captura(j: Juego, m: Movimiento) -> bool:
+    """
+    Verifica si el Movimiento m aplicado al Juego j provoca la captura de una pieza del oponente
+
+    PRE:
+        juego_bien_formado(j)
+    
+    Args:
+        j (Juego): Estado del juego
+        m (Movimiento): Movimiento que se realiza y que afecta el estado del juego
+    
+    Returns:
+        bool: True si existe j_prima: Juego
+                    movimiento_bien_formado (m)
+                    ∧ puede_realizar_movimiento (j , m)
+                    ∧ juego_post_movimiento(j , j_prima, m)
+                    ∧ numero_piezas(j.tablero , oponente(j.turno)) > numero_piezas(j_prima.tablero , oponente(j .turno))
+    """
+    movimiento_bien_formado: bool = movimiento_bien_formado(m)
+    puede_realizar_movimiento: bool = puede_realizar_movimiento(j, m)
+    movimiento_valido: bool = movimiento_bien_formado and puede_realizar_movimiento
+    
+    j_prima: Juego = realizar_movimiento(j, m)
+    se_realizo_movimiento: bool = juego_post_movimiento(j, j_prima, m)
+    se_capturo_pieza:bool = numero_piezas(j.tablero, oponente(j.turno)) > numero_piezas(j_prima.tablero, oponente(j.turno))
+    movimiento_captura_pieza: bool = se_realizo_movimiento and se_capturo_pieza
+
+    return movimiento_valido and movimiento_captura_pieza
+
+# FEAT #55 - Recu Extras - Auxiliar
+def numero_piezas(t: Tablero, col: Color) -> int:
+    """
+    Devuelve la cantidad de Piezas de un Color col en un Tablero t
+
+    PRE:
+        tablero_bien_formado(t)
+    
+    Args:
+        t (Tablero): Tablero a evaluar
+        col (Color): Color de las Piezas que se contabilizan
+    
+    Returns:
+        int: Cantidad de Piezas del Color col
+    """
+
+    cantidad: int = 0
+    
+    for fila in range(ALTO):
+        for columna in range(ANCHO):
+            casilla: Casilla = t[fila][columna]
+
+            if casilla != VACIA and casilla.color == col:
+                cantidad += 1
+    
+    return cantidad
