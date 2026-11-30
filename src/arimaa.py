@@ -1527,9 +1527,9 @@ def es_captura(j: Juego, m: Movimiento) -> bool:
                     ∧ juego_post_movimiento(j , j_prima, m)
                     ∧ numero_piezas(j.tablero , oponente(j.turno)) > numero_piezas(j_prima.tablero , oponente(j .turno))
     """
-    movimiento_bien_formado: bool = movimiento_bien_formado(m)
-    puede_realizar_movimiento: bool = puede_realizar_movimiento(j, m)
-    movimiento_valido: bool = movimiento_bien_formado and puede_realizar_movimiento
+    esta_bien_formado: bool = movimiento_bien_formado(m)
+    puede_realizar_el_movimiento: bool = puede_realizar_movimiento(j, m)
+    movimiento_valido: bool = esta_bien_formado and puede_realizar_el_movimiento
     
     j_prima: Juego = realizar_movimiento(j, m)
     se_realizo_movimiento: bool = juego_post_movimiento(j, j_prima, m)

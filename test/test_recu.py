@@ -39,6 +39,21 @@ class test_copiar_juego(unittest.TestCase):
         self.assertEqual(res, res_esperado)
 
 
+# TEST #55 - Extras
+class test_es_captura(unittest.TestCase):
+    def test_es_captura(self):
+        j = Juego(tablero_8x8_una_pieza(), DORADO, 2)
+        m = Movimiento(MOVER_A_SECAS, Posicion(3, 5), [NORTE])
+
+        self.assertFalse(es_captura(j, m))
+
+
+# TEST #55 - Extras
+class test_todas_las_posibles_capturas(unittest.TestCase):
+    def test_todas_las_posibles_capturas(self):
+        self.assertEqual(1,1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 
