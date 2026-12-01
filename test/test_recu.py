@@ -51,7 +51,26 @@ class test_es_captura(unittest.TestCase):
 # TEST #55 - Extras
 class test_todas_las_posibles_capturas(unittest.TestCase):
     def test_todas_las_posibles_capturas(self):
-        self.assertEqual(1,1)
+        tablero = leer_tablero(
+        [
+            "--------",  # 7
+            "--------",  # 6
+            "--------",  # 5
+            "--------",  # 4
+            "--------",  # 3
+            "----r---",  # 2
+            "----E---",  # 1
+            "--------",  # 0
+            # 01234567
+        ]
+        )
+        turno = DORADO
+        pasos_consumidos = 0
+
+        lista_resultado = todas_las_posibles_capturas(Juego(tablero,turno,pasos_consumidos))
+        lista_esperada = [Movimiento(EMPUJAR,(1,4),[NORTE,ESTE])]
+
+        self.assertEqual(lista_resultado, lista_esperada)
 
 
 if __name__ == "__main__":

@@ -1499,10 +1499,10 @@ def todas_las_posibles_capturas(j: Juego) -> list[Movimiento]:
     Returns:
         list[Movimiento]: Una lista con todos los posibles Movimientos tal que para todo m:Movimiento. (m ∈ res ←→ esCaptura (m))
     """
-    todos_los_movimientos_posibles: list[Movimiento] = todos_los_movimientos_posibles(j)
+    movimientos_posibles: list[Movimiento] = todos_los_movimientos_posibles(j)
 
     movimientos_que_capturan: list[Movimiento] = []
-    for movimiento in todos_los_movimientos_posibles:
+    for movimiento in movimientos_posibles:
         if es_captura(j, movimiento):
             movimientos_que_capturan.append(movimiento)
     
