@@ -25,6 +25,7 @@ class test_copiar_juego(unittest.TestCase):
 
 
         self.assertEqual(res, res_esperado)
+        self.assertEqual(j1.tablero, j2.tablero)
 
 
     def test_copiar_juego_ok_2(self):
