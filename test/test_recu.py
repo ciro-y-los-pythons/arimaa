@@ -25,20 +25,25 @@ class test_copiar_juego(unittest.TestCase):
 
 
         self.assertEqual(res, res_esperado)
-        self.assertEqual(j1.tablero, j2.tablero)
+        self.assertEqual(j2.tablero, j1.tablero)
 
 
     def test_copiar_juego_ok_2(self):
-        j1 = Juego(tablero_8x8_sin_conejos_dorados(), DORADO, 2)
-        j2 = Juego(tablero_8x8_una_pieza(), DORADO, 2)
+        j1 = Juego(tablero_8x8_una_pieza(), DORADO, 2)
+        j2 = Juego(tablero_8x8_sin_conejos_dorados(), DORADO, 2)
 
 
         res: dict[Posicion, Casilla] = copiar_juego(j1, j2)
-        res_esperado: dict[Posicion, Casilla] = {}
-
+        res_esperado: dict[Posicion, Casilla] = {
+            (1,0): Pieza(CONEJO, PLATEADO), 
+            (3,5): VACIA,
+            (4,4): Pieza(GATO, PLATEADO), 
+            (5,1): Pieza(CABALLO, DORADO), 
+            (7,7): Pieza(CABALLO, PLATEADO)
+        }
 
         self.assertEqual(res, res_esperado)
-        self.assertEqual(j1.tablero, j2.tablero)
+        self.assertEqual(j2.tablero, j1.tablero)
 
 
 # TEST #55 - Extras

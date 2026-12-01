@@ -1823,6 +1823,7 @@ class test_copiar_juego(unittest.TestCase):
 
 
         self.assertEqual(res, res_esperado)
+        self.assertEqual(j2.tablero, j1.tablero)
 
 
     def test_copiar_juego_ok_2(self):
@@ -1836,12 +1837,11 @@ class test_copiar_juego(unittest.TestCase):
             (3,5): VACIA,
             (4,4): Pieza(GATO, PLATEADO), 
             (5,1): Pieza(CABALLO, DORADO), 
-            (7,7): Pieza(CABALLO, PLATEADO)}
-
-        mostrar_tablero(j2.tablero)
-
+            (7,7): Pieza(CABALLO, PLATEADO)
+        }
 
         self.assertEqual(res, res_esperado)
+        self.assertEqual(j2.tablero, j1.tablero)
 
 # TEST #55 - Extras
 class test_es_captura(unittest.TestCase):
@@ -1853,7 +1853,7 @@ class test_es_captura(unittest.TestCase):
     
     def test_es_captura_con_mas_piezas(self):
         j = Juego(tablero_8x8_sin_conejos_dorados(), PLATEADO, 2)
-        m = Movimiento(MOVER_A_SECAS, Posicion(0, 0), [NORTE])
+        m = Movimiento(MOVER_A_SECAS, Posicion(1, 0), [NORTE])
 
         self.assertFalse(es_captura(j, m))
 
