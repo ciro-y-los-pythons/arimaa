@@ -1827,11 +1827,18 @@ class test_copiar_juego(unittest.TestCase):
 
     def test_copiar_juego_ok_2(self):
         j1 = Juego(tablero_8x8_una_pieza(), DORADO, 2)
-        j2 = Juego(tablero_8x8_una_pieza(), DORADO, 2)
+        j2 = Juego(tablero_8x8_sin_conejos_dorados(), DORADO, 2)
 
 
         res: dict[Posicion, Casilla] = copiar_juego(j1, j2)
-        res_esperado: dict[Posicion, Casilla] = {}
+        res_esperado: dict[Posicion, Casilla] = {
+            (1,0): Pieza(CONEJO, PLATEADO), 
+            (3,5): VACIA,
+            (4,4): Pieza(GATO, PLATEADO), 
+            (5,1): Pieza(CABALLO, DORADO), 
+            (7,7): Pieza(CABALLO, PLATEADO)}
+
+        mostrar_tablero(j2.tablero)
 
 
         self.assertEqual(res, res_esperado)
@@ -1844,11 +1851,19 @@ class test_es_captura(unittest.TestCase):
 
         self.assertFalse(es_captura(j, m))
     
-    def test_es_captura_ok(self):
-        j = Juego(tablero_8x8_una_pieza(), DORADO, 2)
-        m = Movimiento(MOVER_A_SECAS, Posicion(3, 5), [NORTE])
+    def test_es_captura_con_mas_piezas(self):
+        j = Juego(tablero_8x8_sin_conejos_dorados(), PLATEADO, 2)
+        m = Movimiento(MOVER_A_SECAS, Posicion(0, 0), [NORTE])
 
         self.assertFalse(es_captura(j, m))
+
+# TEST #55 - Extras
+class test_numero_piezas(unittest.TestCase):
+    def test_numero_piezas(self):
+        j = Juego(tablero_8x8_sin_conejos_dorados(), DORADO, 2)
+
+        self.assertEqual(numero_piezas(j.tablero, DORADO), 1)
+        self.assertEqual(numero_piezas(j.tablero, PLATEADO), 3)
 
 # TEST #55 - Extras
 class test_todas_las_posibles_capturas(unittest.TestCase):

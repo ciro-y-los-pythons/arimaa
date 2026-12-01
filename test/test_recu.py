@@ -28,7 +28,7 @@ class test_copiar_juego(unittest.TestCase):
 
 
     def test_copiar_juego_ok_2(self):
-        j1 = Juego(tablero_8x8_una_pieza(), DORADO, 2)
+        j1 = Juego(tablero_8x8_sin_conejos_dorados(), DORADO, 2)
         j2 = Juego(tablero_8x8_una_pieza(), DORADO, 2)
 
 
@@ -37,6 +37,7 @@ class test_copiar_juego(unittest.TestCase):
 
 
         self.assertEqual(res, res_esperado)
+        self.assertEqual(j1.tablero, j2.tablero)
 
 
 # TEST #55 - Extras
@@ -46,6 +47,21 @@ class test_es_captura(unittest.TestCase):
         m = Movimiento(MOVER_A_SECAS, Posicion(3, 5), [NORTE])
 
         self.assertFalse(es_captura(j, m))
+    
+    def test_es_captura_con_mas_piezas(self):
+        j = Juego(tablero_8x8_sin_conejos_dorados(), PLATEADO, 2)
+        m = Movimiento(MOVER_A_SECAS, Posicion(1, 0), [NORTE])
+
+        self.assertFalse(es_captura(j, m))
+
+
+# TEST #55 - Extras
+class test_numero_piezas(unittest.TestCase):
+    def test_numero_piezas(self):
+        j = Juego(tablero_8x8_sin_conejos_dorados(), DORADO, 2)
+
+        self.assertEqual(numero_piezas(j.tablero, DORADO), 1)
+        self.assertEqual(numero_piezas(j.tablero, PLATEADO), 3)
 
 
 # TEST #55 - Extras
